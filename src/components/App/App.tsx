@@ -4,7 +4,7 @@ import CafeInfo from '../CafeInfo/CafeInfo';
 import VoteOptions from '../VoteOptions/VoteOptions';
 import VoteStats from '../VoteStats/VoteStats';
 import Notification from '../Notification/Notification';
-import type { Votes } from '../../types/votes';
+import type { Votes, VoteType } from '../../types/votes';
 
 export default function App() {
   const [votes, setVotes] = useState<Votes>({
@@ -15,17 +15,18 @@ export default function App() {
 
   const totalVotes = votes.good + votes.neutral + votes.bad;
 
-  const positiveRate =
-    totalVotes > 0 ? Math.round((votes.good / totalVotes) * 100) : 0;
+  const positiveRate = totalVotes
+    ? Math.round((votes.good / totalVotes) * 100)
+    : 0;
 
-  const handleVote = (voteType: keyof Votes) => {
+  const handleVote = (type: VoteType) => {
     setVotes({
       ...votes,
-      [voteType]: votes[voteType] + 1,
+      [type]: votes[type] + 1,
     });
   };
 
-  const handleReset = () => {
+  const resetVotes = () => {
     setVotes({
       good: 0,
       neutral: 0,
@@ -36,11 +37,13 @@ export default function App() {
   return (
     <div className={css.app}>
       <CafeInfo />
+
       <VoteOptions
         onVote={handleVote}
-        onReset={handleReset}
-        totalVotes={totalVotes}
+        onReset={resetVotes}
+        canReset={totalVotes > 0}
       />
+
       {totalVotes > 0 ? (
         <VoteStats
           votes={votes}

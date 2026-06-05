@@ -1,4 +1,4 @@
-import css from './VoteStats.module.css';
+import styles from './VoteStats.module.css';
 import type { Votes } from '../../types/votes';
 
 interface VoteStatsProps {
@@ -13,12 +13,22 @@ export default function VoteStats({
   positiveRate,
 }: VoteStatsProps) {
   return (
-    <ul className={css.list}>
-      <li className={css.item}>Good: {votes.good}</li>
-      <li className={css.item}>Neutral: {votes.neutral}</li>
-      <li className={css.item}>Bad: {votes.bad}</li>
-      <li className={css.item}>Total: {totalVotes}</li>
-      <li className={css.item}>Positive: {positiveRate}%</li>
-    </ul>
+    <div className={styles.container}>
+      <p className={styles.stat}>
+        Good: <strong>{votes.good}</strong>
+      </p>
+      <p className={styles.stat}>
+        Neutral: <strong>{votes.neutral}</strong>
+      </p>
+      <p className={styles.stat}>
+        Bad: <strong>{votes.bad}</strong>
+      </p>
+      <p className={styles.stat}>
+        Total: <strong>{totalVotes}</strong>
+      </p>
+      <p className={styles.stat}>
+        Positive: <strong>{positiveRate}%</strong>
+      </p>
+    </div>
   );
 }
